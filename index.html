@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azizz Art Shop</title>
+    <style>
+        /* Pengaturan Dasar & Font */
+        :root {
+            --primary-color: #3b82f6; /* Biru */
+            --secondary-color: #1f2937; /* Abu-abu Gelap */
+            --accent-color: #10b981; /* Hijau */
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --text-dark: #111827;
+            --text-light: #6b7280;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header (Nama Toko) */
+        header {
+            background-color: var(--secondary-color);
+            color: var(--bg-white);
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 0.25rem 0 0;
+            font-size: 1.1rem;
+            color: #d1d5db; /* Abu-abu terang */
+        }
+
+        /* Konten Utama & Grid Produk */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        h2.section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Kartu Produk */
+        .product-card {
+            background-color: var(--bg-white);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .product-card .badge {
+            background-color: #ef4444; /* Merah */
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 300px; /* Tinggi gambar tetap */
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Gambar tidak penyok */
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.25rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .product-info .description {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            flex-grow: 1; /* Mendorong harga & tombol ke bawah */
+        }
+
+        .product-info .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .order-btn {
+            background-color: var(--accent-color);
+            color: var(--bg-white);
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .order-btn:hover {
+            background-color: #059669; /* Hijau lebih gelap */
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+            background-color: var(--secondary-color);
+            color: #d1d5db;
+        }
+
+        /* Modal (Formulir Popup) */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto; 
+            background-color: rgba(0, 0, 0, 0.6); 
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: var(--bg-white);
+            margin: 15% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease;
+        }
+        
+        .modal-content h2 {
+            margin-top: 0;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .close-btn {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--text-dark);
+        }
+
+        /* Formulir */
+        #order-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        #order-form label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        #order-form input[type="text"],
+        #order-form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box; /* Penting untuk padding */
+        }
+
+        #order-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        /* Info produk yang dipesan di form */
+        #product-order-info {
+            background: var(--bg-light);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+
+        #order-form button[type="submit"] {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #order-form button[type="submit"]:hover {
+            background-color: #2563eb; /* Biru lebih gelap */
+        }
+        
+        /* Animasi */
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        
+        @keyframes slideIn {
+            from {transform: translateY(-50px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Azizz Art Shop</h1>
+        <p>Menjual berbagai lukisan & karya seni</p>
+    </header>
+
+    <main>
+        <h2 class="section-title">Produk Kami</h2>
+        
+        <div class="product-grid">
+
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://i.ibb.co/QvpJPMwj/IMG-20250719-WA0021.jpg" alt="Lukisan Orochi One Punch Man" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3>Orochi (One Punch Man)</h3>
+                    <p class="description">Lukisan detail Raja Monster, Orochi. Sebuah karya seni epik yang menangkap aura kegelapan dan kekuatannya.</p>
+                    <p class="price">IDR 100.000,00</p>
+                    <button class="order-btn" data-product="Orochi (One Punch Man)">Pesan Sekarang</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://i.ibb.co/RFjk2bB/IMG-20250602-115210.jpg" alt="Lukisan Lord Boros One Punch Man" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3>Lord Boros (One Punch Man)</h3>
+                    <p class="description">Karya seni Dominator of the Universe, Lord Boros. Menampilkan energi dan kekuatannya yang luar biasa.</p>
+                    <p class="price">IDR 80.000,00</p>
+                    <button class="order-btn" data-product="Lord Boros (One Punch Man)">Pesan Sekarang</button>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://i.ibb.co/xSQGGmVC/IMG20240708114916-BURST001-COVER.jpg" alt="Lukisan Genos One Punch Man" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3>Genos (One Punch Man)</h3>
+                    <p class="description">Lukisan 'Demon Cyborg' Genos dalam pose siap tempur. Detail mekanik yang menakjubkan dan dinamis.</p>
+                    <p class="price">IDR 120.000,00</p>
+                    <button class="order-btn" data-product="Genos (One Punch Man)">Pesan Sekarang</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://i.ibb.co/v6xfzXDm/IMG20240402005759-01.jpg" alt="Lukisan Ryo Yamada Bocchi The Rock" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3>Ryo Yamada (Bocchi The Rock!)</h3>
+                    <p class="description">Potret artistik Ryo Yamada, basis keren dari Kessoku Band. Sempurna untuk penggemar Bocchi The Rock!</p>
+                    <p class="price">IDR 50.000,00</p>
+                    <button class="order-btn" data-product="Ryo Yamada (Bocchi The Rock!)">Pesan Sekarang</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://i.ibb.co/mCsQLBGd/IMG-20251112-WA0094.jpg" alt="Lukisan Toki Asuma Blue Archive" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3>Toki Asuma (Blue Archive)</h3>
+                    <p class="description">Karya seni Toki Asuma dari Blue Archive. Desain karakter yang elegan dan detail dalam balutan seragam C&C.</p>
+                    <p class="price">IDR 50.000,00</p>
+                    <button class="order-btn" data-product="Toki Asuma (Blue Archive)">Pesan Sekarang</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://i.ibb.co/XxmRyQF9/retouch-2024070722010704.jpg" alt="Lukisan Tenka Izumo Mato Seihei no Slave" class="product-image">
+                    <span class="badge">Limited Edition</span>
+                </div>
+                <div class="product-info">
+                    <h3>Tenka Izumo (Mato Seihei no Slave)</h3>
+                    <p class="description">Lukisan eksklusif Tenka Izumo dalam mode slave-nya. Stok sangat terbatas, dapatkan selagi ada!</p>
+                    <p class="price">IDR 150.000,00</p>
+                    <button class="order-btn" data-product="Tenka Izumo (Limited Edition)">Pesan Sekarang</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Azizz Art Shop. All Rights Reserved.</p>
+    </footer>
+
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Formulir Pemesanan</h2>
+            <form id="order-form">
+                
+                <div id="product-order-info">Memesan: ...</div>
+                
+                <input type="hidden" id="product-name" name="product">
+                
+                <label for="customer-name">Nama Lengkap:</label>
+                <input type="text" id="customer-name" name="name" placeholder="Masukkan nama Anda" required>
+                
+                <label for="customer-address">Alamat Lengkap:</label>
+                <textarea id="customer-address" name="address" placeholder="Contoh: Jln. Pahlawan No. 10, RT 01 RW 02, Kel. Suka Maju, Kec. Maju Jaya, Kota Medan, 20123" required></textarea>
+                
+                <button type="submit">Kirim Pesanan via WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        // === PENTING! GANTI NOMOR WHATSAPP DI BAWAH INI ===
+        // Gunakan format 62, contoh: 6281234567890
+        const waNumber = '6283153724839';
+        // ================================================
+
+        // Ambil elemen-elemen yang diperlukan
+        const modal = document.getElementById('order-modal');
+        const orderForm = document.getElementById('order-form');
+        const closeBtn = document.querySelector('.close-btn');
+        const orderButtons = document.querySelectorAll('.order-btn');
+        const hiddenProductInput = document.getElementById('product-name');
+        const productOrderInfo = document.getElementById('product-order-info');
+
+        // Fungsi untuk membuka modal
+        orderButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const productName = button.getAttribute('data-product');
+                
+                // Set nama produk di input tersembunyi
+                hiddenProductInput.value = productName;
+                
+                // Tampilkan nama produk di info form
+                productOrderInfo.textContent = `Memesan: ${productName}`;
+                
+                // Tampilkan modal
+                modal.style.display = 'block';
+            });
+        });
+
+        // Fungsi untuk menutup modal (klik tombol X)
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        // Fungsi untuk menutup modal (klik di luar area modal)
+        window.addEventListener('click', (event) => {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Fungsi saat formulir dikirim
+        orderForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Mencegah form reload halaman
+
+            // Ambil data dari formulir
+            const product = hiddenProductInput.value;
+            const customerName = document.getElementById('customer-name').value;
+            const customerAddress = document.getElementById('customer-address').value;
+
+            // Buat template pesan WhatsApp
+            const message = `Halo Azizz Art Shop, saya mau pesan:
+-------------------------
+*Produk:* ${product}
+*Nama:* ${customerName}
+*Alamat Lengkap:* ${customerAddress}
+-------------------------
+Mohon info total dan biaya kirimnya. Terima kasih!`;
+
+            // Encode pesan untuk URL
+            const encodedMessage = encodeURIComponent(message);
+
+            // Buat URL WhatsApp
+            const waURL = `https://wa.me/${waNumber}?text=${encodedMessage}`;
+
+            // Buka WhatsApp di tab baru
+            window.open(waURL, '_blank');
+
+            // Tutup modal dan reset form
+            modal.style.display = 'none';
+            orderForm.reset();
+        });
+    </script>
+
+</body>
+</html>
